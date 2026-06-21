@@ -90,19 +90,19 @@ def enroll(camp_id, name, parent, phone):
 
 
 def log_event(student_phone, camp_id, date, event, score):
-    if not validate_phone(student_phone):
-        print("错误：学员手机号格式不正确")
-        return False
-
-    if not validate_date(date):
-        print("错误：日期格式必须是 YYYY-MM-DD")
-        return False
-
-    if not isinstance(score, int) or score < 0 or score > 100:
-        print("错误：分数必须是 0-100 的整数")
-        return False
-
     with Transaction() as data:
+        if not validate_phone(student_phone):
+            print("错误：学员手机号格式不正确")
+            return False
+
+        if not validate_date(date):
+            print("错误：日期格式必须是 YYYY-MM-DD")
+            return False
+
+        if not isinstance(score, int) or score < 0 or score > 100:
+            print("错误：分数必须是 0-100 的整数")
+            return False
+
         if camp_id not in data["camps"]:
             print(f"错误：营期 {camp_id} 不存在")
             return False
